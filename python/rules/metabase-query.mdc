@@ -1,6 +1,6 @@
 ---
 name: metabase-query
-description: "Query TurnStay production data (recon, ledger, turnstay_api, treasury, money-mover) read-only through Metabase. Use when a bug only reproduces in production, when local/dev data is unrepresentative, or to check what production actually contains before proposing a fix."
+description: "Query TurnStay production data (recon, ledger, turnstay_api, treasury, money-mover, payouts, onboarding) read-only through Metabase. Use when a bug only reproduces in production, when local/dev data is unrepresentative, or to check what production actually contains before proposing a fix."
 alwaysApply: false
 ---
 
@@ -41,6 +41,8 @@ Confirm with `--databases`; ids have been stable:
 | 4 | Recon (prod) |
 | 5 | Treasury Read Replica |
 | 6 | Money Mover |
+| 7 | Payouts Read Replica |
+| 8 | Onboarding |
 
 ## Credentials
 
@@ -65,6 +67,9 @@ relying on the working directory.
 - A failed query returns HTTP 200 with `status: failed`; the script surfaces the
   error rather than printing empty output.
 - Enum columns come back as `USER-DEFINED` in `information_schema`.
+- Onboarding (8) forces row-level security on its tenant tables. The
+  `tenant_isolation` policies pass every row when `app.current_tenant` is unset,
+  which it is in Metabase, so counts cover all tenants. Don't set it.
 
 ## When This Earns Its Keep
 
